@@ -19,7 +19,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.RelativeMovement;
+import net.minecraft.world.entity.Relative;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -436,7 +436,7 @@ public final class TpaProbe {
 
         @Override
         public boolean teleportTo(ServerLevel level, double x, double y, double z,
-                                  Set<RelativeMovement> relative, float yaw, float pitch) {
+                                  Set<Relative> relative, float yaw, float pitch, boolean changeDimension) {
             setPos(x, y, z);
             setYRot(yaw);
             setXRot(pitch);

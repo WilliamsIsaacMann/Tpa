@@ -17,7 +17,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -127,7 +127,7 @@ public final class Tpa {
         ServerPlayer exact = server.getPlayerList().getPlayerByName(name);
         if (exact != null) return exact;
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-            if (player.getGameProfile().getName().equalsIgnoreCase(name)) return player;
+            if (player.getGameProfile().name().equalsIgnoreCase(name)) return player;
         }
         return null;
     }
@@ -153,7 +153,7 @@ public final class Tpa {
         TEST_PLAYERS.clear();
     }
 
-    /** Authlib profile name: getName() in this MC version, name() in newer ones. */
+    /** Authlib profile name: name() since 1.21.11 (record); the reflection helper keeps older cells portable. */
     private static String profileName(ServerPlayer player) {
         if (player == null) return null;
         Object profile = player.getGameProfile();
@@ -206,14 +206,14 @@ public final class Tpa {
     public static TpaPose poseOf(ServerPlayer player) {
         if (player == null) return null;
         return new TpaPose(player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot(),
-                player.level().dimension().location().toString());
+                player.level().dimension().identifier().toString());
     }
 
     /** Teleports with exact yaw/pitch, cross-dimension support and zero momentum. */
     public static void teleport(ServerPlayer player, TpaPose pose, MinecraftServer server) {
         if (player == null || pose == null || server == null) return;
         ServerLevel level = null;
-        ResourceLocation id = ResourceLocation.tryParse(pose.dimension);
+        Identifier id = Identifier.tryParse(pose.dimension);
         if (id != null) {
             try {
                 level = server.getLevel(ResourceKey.create(Registries.DIMENSION, id));
@@ -221,8 +221,8 @@ public final class Tpa {
                 // Unknown dimension: fall back to the player's current level.
             }
         }
-        if (level == null) level = player.serverLevel();
-        player.teleportTo(level, pose.x, pose.y, pose.z, java.util.Set.of(), pose.yaw, pose.pitch);
+        if (level == null) level = (ServerLevel) player.level();
+        player.teleportTo(level, pose.x, pose.y, pose.z, java.util.Set.of(), pose.yaw, pose.pitch, false);
         player.setDeltaMovement(Vec3.ZERO);
     }
 }

@@ -21,7 +21,7 @@ import net.minecraft.server.level.ServerPlayer;
 public final class TpaCommands {
     private static final SuggestionProvider<CommandSourceStack> ONLINE = (context, builder) -> {
         for (ServerPlayer player : context.getSource().getServer().getPlayerList().getPlayers()) {
-            builder.suggest(player.getGameProfile().getName());
+            builder.suggest(player.getGameProfile().name());
         }
         return builder.buildFuture();
     };
@@ -80,7 +80,7 @@ public final class TpaCommands {
         TpaPose snapshot = here ? Tpa.poseOf(player) : null;
         long deadline = server.getTickCount() + Math.max(0, Tpa.config().expirySeconds) * 20L;
         TpaResult result = Tpa.registry().request(player.getUUID(), target.getUUID(),
-                target.getGameProfile().getName(),
+                target.getGameProfile().name(),
                 here ? TpaRequest.Kind.TO_REQUESTER : TpaRequest.Kind.TO_TARGET,
                 snapshot, deadline, Tpa.config().maxOutgoing);
         if (result == TpaResult.SELF_REQUEST) {
@@ -98,7 +98,7 @@ public final class TpaCommands {
         String toRequester = ChatFormatting.GREEN + (here
                 ? "Requested " + name + " to teleport to you."
                 : "Requested to teleport to " + name + ".");
-        String toTarget = ChatFormatting.AQUA + player.getGameProfile().getName() + (here
+        String toTarget = ChatFormatting.AQUA + player.getGameProfile().name() + (here
                 ? " has invited you to teleport to them. Use /tpaccept."
                 : " wants to teleport to you. Use /tpaccept.");
         Tpa.notify(player, toRequester, tick);
@@ -130,7 +130,7 @@ public final class TpaCommands {
             lastCounterpart = requesterName;
             if (request.isHere()) {
                 Tpa.teleport(player, request.snapshot, server);
-                Tpa.notify(requester, ChatFormatting.GREEN + player.getGameProfile().getName()
+                Tpa.notify(requester, ChatFormatting.GREEN + player.getGameProfile().name()
                         + " accepted your teleport request.", tick);
             } else {
                 ServerPlayer target = Tpa.resolvePlayer(server, request.target);
@@ -140,7 +140,7 @@ public final class TpaCommands {
                     continue;
                 }
                 Tpa.teleport(requester, Tpa.poseOf(target), server);
-                Tpa.notify(requester, ChatFormatting.GREEN + "Teleported to " + target.getGameProfile().getName() + ".", tick);
+                Tpa.notify(requester, ChatFormatting.GREEN + "Teleported to " + target.getGameProfile().name() + ".", tick);
             }
             done++;
         }
@@ -174,7 +174,7 @@ public final class TpaCommands {
             String requesterName = nameOf(server, request.requester);
             lastCounterpart = requesterName;
             Tpa.notify(Tpa.resolvePlayer(server, request.requester),
-                    ChatFormatting.RED + player.getGameProfile().getName() + " denied your teleport request.", tick);
+                    ChatFormatting.RED + player.getGameProfile().name() + " denied your teleport request.", tick);
             done++;
         }
         if (done > 0) {
@@ -206,7 +206,7 @@ public final class TpaCommands {
             if (Tpa.registry().remove(request.id) == null) continue;
             lastCounterpart = request.targetName;
             Tpa.notify(Tpa.resolvePlayer(server, request.target),
-                    ChatFormatting.RED + player.getGameProfile().getName() + " cancelled their teleport request.", tick);
+                    ChatFormatting.RED + player.getGameProfile().name() + " cancelled their teleport request.", tick);
             done++;
         }
         if (done > 0) {
@@ -244,7 +244,7 @@ public final class TpaCommands {
 
     private static String nameOf(MinecraftServer server, UUID uuid) {
         ServerPlayer player = Tpa.resolvePlayer(server, uuid);
-        return player == null ? "a player" : player.getGameProfile().getName();
+        return player == null ? "a player" : player.getGameProfile().name();
     }
 
     /** Exactly one error line to the executing player; never a repeated line. */
