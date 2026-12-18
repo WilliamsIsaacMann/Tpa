@@ -16,6 +16,7 @@ import java.util.UUID;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.RelativeMovement;
 import net.minecraft.world.phys.Vec3;
@@ -515,7 +516,7 @@ public final class TpaProbe {
     /** Unconnected player used only as a command source and teleport target. */
     private static final class ProbePlayer extends ServerPlayer {
         ProbePlayer(MinecraftServer minecraftServer, ServerLevel level, GameProfile profile) {
-            super(minecraftServer, level, profile);
+            super(minecraftServer, level, profile, ClientInformation.createDefault());
         }
 
         @Override

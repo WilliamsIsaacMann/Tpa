@@ -345,7 +345,7 @@ public final class TpaProbe {
 
     private static int dispatch(ServerPlayer sender, String command) {
         try {
-            CommandSourceStack source = sender.createCommandSourceStack().withPermission(4);
+            CommandSourceStack source = sender.createCommandSourceStack();
             return server.getCommands().getDispatcher().execute(command, source);
         } catch (Throwable t) {
             System.out.println("[TPA_PROBE] dispatch_failed command=" + command + " error=" + t);
